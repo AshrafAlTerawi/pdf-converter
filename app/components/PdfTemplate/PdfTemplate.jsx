@@ -8,7 +8,7 @@ function PdfTemplatePreview({ images, pageNumber, totalPages }) {
   return (
     <div
       style={{
-        width: "105vh",
+        width: "100%",
         height: "95%",
         position: "relative",
         margin: "auto",
@@ -29,6 +29,7 @@ function PdfTemplatePreview({ images, pageNumber, totalPages }) {
           borderBottom: "2px solid #33c252",
           paddingBottom: "0px",
           alignItems: "flex-end",
+          width: "90%",
         }}
       >
         {/* Lab logo */}
@@ -102,9 +103,10 @@ function PdfTemplatePreview({ images, pageNumber, totalPages }) {
             alt={`preview ${i}`}
             style={{
               width: "100%",
+              height: "114%",
               position: "relative",
-              top: "-149px",
-              objectFit: "cover",
+              top: "-15%",
+              objectFit: "contain",
             }}
           />
         ))}

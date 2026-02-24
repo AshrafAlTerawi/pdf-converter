@@ -4,8 +4,7 @@ import { useRef } from "react";
 // Components
 import PdfTemplatePreview from "../PdfTemplate/PdfTemplate.jsx";
 import { confirmSend } from "../confirmModal/confirmModal.jsx";
-// Pakages
-import html2pdf from "html2pdf.js";
+// Pakage
 import toast from "react-hot-toast";
 
 export default function PdfGeneratorButton({ images, patientData }) {
@@ -22,6 +21,10 @@ export default function PdfGeneratorButton({ images, patientData }) {
   const WhatsAppMessage = `مراجعنا العزيز نتيجة فحص السيد/ة ${patientData.name} تم تجهيزها لدى مختبرات الموقر الطبية للإطلاع لطفآ.`;
 
   const handleDownload = async () => {
+    if (typeof window === "undefined") return;
+
+    const html2pdf = (await import("html2pdf.js")).default;
+
     if (!images || images.length === 0)
       return toast.error("There is no photo of the transfer examination.");
     if (!patientData || !patientData.name || !patientData.phone)
@@ -45,6 +48,7 @@ export default function PdfGeneratorButton({ images, patientData }) {
         html2canvas: {
           scale: 2,
           useCORS: true,
+          windowWidth: 794,
         },
         jsPDF: {
           unit: "pt",
@@ -66,18 +70,16 @@ export default function PdfGeneratorButton({ images, patientData }) {
 
   return (
     <div>
-      {/* div مؤقت لتحويله ل PDF */}
-      <div ref={pdfRef}>
+      <div ref={pdfRef} style={{ width: "210mm", backgroundColor: "#f5f5f5" }}>
         {images.map((img, index) => (
           <div
             key={index}
             style={{
               width: "210mm",
-              height: "296.8mm",
+              height: "296mm",
               pageBreakAfter: "always",
-              border: "2px solid black",
-              display: "flex",
-              flexDirection: "column",
+              backgroundColor: "#ffffff",
+              display: "block",
             }}
           >
             <PdfTemplatePreview
@@ -88,8 +90,7 @@ export default function PdfGeneratorButton({ images, patientData }) {
           </div>
         ))}
       </div>
-
-      {/* زر التحميل */}
+      {/* Generation PDF Btn */}
       <button
         onClick={handleDownload}
         disabled={!images || images.length === 0}
@@ -97,8 +98,8 @@ export default function PdfGeneratorButton({ images, patientData }) {
           padding: "10px 20px",
           background:
             !images || images.length === 0
-              ? "#d6dde7" // لون للخمول
-              : "linear-gradient(153deg, #6e548a, #024ca0)", // gradient
+              ? "#d6dde7"
+              : "linear-gradient(153deg, #6e548a, #024ca0)",
           color: "#fff",
           border: "none",
           borderRadius: "6px",

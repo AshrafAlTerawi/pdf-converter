@@ -203,7 +203,6 @@
   font-size: 1rem;
 }
 
-/* الحاوية الرئيسية لكل البطاقات */
 .previewContainerCard {
   display: flex;
   flex-direction: column;
@@ -214,7 +213,6 @@
   width: 100%;
 }
 
-/* تخصيص شريط التمرير للمتصفحات WebKit */
 .previewContainerCard::-webkit-scrollbar {
   width: 8px;
 }
@@ -233,7 +231,6 @@
   background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
 }
 
-/* كل بطاقة عرض فحص */
 .previewCard {
   border-radius: 16px;
   padding: 12px;
@@ -246,7 +243,6 @@
   position: relative;
 }
 
-/* حاوية الصورة مع تأثيرات */
 .previewCard .imageWrapper {
   border-radius: 12px;
   overflow: hidden;
@@ -265,7 +261,6 @@
   transition: transform 0.3s ease;
 }
 
-/* ترقيم الصورة بشكل أنيق */
 .previewCard .imageNumber {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
@@ -280,13 +275,10 @@
   letter-spacing: 0.5px;
 }
 
-/* Delete icon */
-
 .previewCard {
   width: 100%;
 }
 
-/* حالة التحميل (إذا أردت إضافتها) */
 .previewCard.loading {
   animation: pulse 1.5s ease-in-out infinite;
 }
@@ -301,7 +293,6 @@
   }
 }
 
-/* عندما يكون هناك صور كثيرة */
 .previewCard:last-child {
   margin-bottom: 0;
 }
@@ -315,12 +306,11 @@
   gap: 10px;
   width: 100%;
 }
-/* Hover */
+
 .input:hover {
   border-color: #1565c0;
 }
 
-/* Focus (الأهم مش active) */
 .input:focus {
   border-color: #1976d2;
   box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
@@ -347,7 +337,7 @@
 }
 
 .input {
-  padding: 12px 14px 12px 40px; /* مسافة عشان الأيقونة */
+  padding: 12px 14px 12px 40px;
   width: 100%;
   border: 1.5px solid #0d47a1;
   border-radius: 12px;
@@ -392,7 +382,6 @@
     padding: 30px 20px;
   }
 
-  /* تعديلات grid للشاشات المتوسطة */
   .previewContainerCard {
     grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
     gap: 15px;
@@ -418,7 +407,6 @@
     font-size: 0.9rem;
   }
 
-  /* تعديلات grid للشاشات الصغيرة */
   .previewContainerCard {
     grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
     gap: 12px;
