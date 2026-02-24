@@ -1,11 +1,42 @@
 {
   "name": "pdf-converter",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "main": "main.js",
+  "productName": "Al_Muoaqar Laboratories PDF",
   "private": true,
+  "build": {
+    "productName": "Al_Muoaqar Laboratories PDF",
+    "appId": "com.ashrafHawi.pdfconverter",
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Al_Muoaqar Lab PDF"
+    },
+    "win": {
+      "icon": "./public/images/projectLogo.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "files": [
+      "out/**/*",
+      "main.js",
+      "package.json",
+      "public/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "build": "next build && electron-builder",
+    "dev": "concurrently \"next dev -p 3000\" \"wait-on http://localhost:3000 && npx electron .\"",
+    "start": "electron ."
   },
   "dependencies": {
     "fontkit": "^2.0.4",
@@ -17,5 +48,11 @@
     "react-dom": "19.2.3",
     "react-hot-toast": "^2.6.0",
     "sweetalert2": "^11.26.20"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^40.6.0",
+    "electron-builder": "^26.8.1",
+    "wait-on": "^9.0.4"
   }
 }
