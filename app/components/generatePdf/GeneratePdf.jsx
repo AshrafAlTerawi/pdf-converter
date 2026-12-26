@@ -11,7 +11,7 @@ export default function PdfGeneratorButton({ images, patientData }) {
   const pdfRef = useRef();
 
   const formatPhone = (phone) => {
-    let cleaned = phone.replace(/\D/g, "");
+    let cleaned = (phone || "").replace(/\D/g, "");
     if (cleaned.startsWith("0")) {
       cleaned = "962" + cleaned.substring(1);
     }
@@ -68,44 +68,89 @@ export default function PdfGeneratorButton({ images, patientData }) {
     }, 800);
   };
 
+  const isDisabled = !images || images.length === 0;
+
   return (
-    <div>
-      <div ref={pdfRef} style={{ width: "210mm", backgroundColor: "#f5f5f5" }}>
-        {images.map((img, index) => (
-          <div
-            key={index}
-            style={{
-              width: "210mm",
-              height: "296mm",
-              pageBreakAfter: "always",
-              backgroundColor: "#ffffff",
-              display: "block",
-            }}
-          >
-            <PdfTemplatePreview
-              images={[img]}
-              pageNumber={index + 1}
-              totalPages={images.length}
-            />
-          </div>
-        ))}
+    <div
+      style={{
+        width: "100%",
+        maxWidth: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "18px",
+      }}
+    >
+      {/* Responsive A4 preview wrapper */}
+      <div
+        style={{
+          width: "100%",
+          maxWidth: "100%",
+          overflowX: "auto",
+          overflowY: "hidden",
+          WebkitOverflowScrolling: "touch",
+          borderRadius: "16px",
+          border: "1px solid #dbe4f0",
+          backgroundColor: "#f1f5f9",
+          padding: "14px",
+          boxShadow: "inset 0 2px 8px rgba(15, 23, 42, 0.05)",
+        }}
+      >
+        <div
+          ref={pdfRef}
+          style={{
+            width: "210mm",
+            minWidth: "210mm",
+            margin: "0 auto",
+            backgroundColor: "#f5f5f5",
+            boxShadow: "0 12px 28px rgba(15, 23, 42, 0.12)",
+          }}
+        >
+          {images.map((img, index) => (
+            <div
+              key={index}
+              style={{
+                width: "210mm",
+                height: "296mm",
+                pageBreakAfter: "always",
+                backgroundColor: "#ffffff",
+                display: "block",
+              }}
+            >
+              <PdfTemplatePreview
+                images={[img]}
+                pageNumber={index + 1}
+                totalPages={images.length}
+              />
+            </div>
+          ))}
+        </div>
       </div>
+
       {/* Generation PDF Btn */}
       <button
         onClick={handleDownload}
-        disabled={!images || images.length === 0}
+        disabled={isDisabled}
         style={{
-          padding: "10px 20px",
-          background:
-            !images || images.length === 0
-              ? "#d6dde7"
-              : "linear-gradient(153deg, #6e548a, #024ca0)",
-          color: "#fff",
+          width: "100%",
+          maxWidth: "320px",
+          padding: "12px 24px",
+          background: isDisabled
+            ? "#cbd5e1"
+            : "linear-gradient(153deg, #6e548a, #024ca0)",
+          color: isDisabled ? "#475569" : "#fff",
           border: "none",
-          borderRadius: "6px",
-          cursor: "pointer",
-          marginTop: "20px",
+          borderRadius: "12px",
+          cursor: isDisabled ? "not-allowed" : "pointer",
+          marginTop: "4px",
           fontFamily: "Cairo",
+          fontSize: "15px",
+          fontWeight: 700,
+          letterSpacing: "0.2px",
+          boxShadow: isDisabled ? "none" : "0 10px 22px rgba(2, 76, 160, 0.25)",
+          transition:
+            "transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease",
+          opacity: isDisabled ? 0.9 : 1,
         }}
       >
         Generation PDF

@@ -122,16 +122,18 @@ const HomePage = () => {
             {/* preview Content */}
             <div className={styles.previewContent}>
               <div className={styles.emptyState}>
-                <div className={styles.previewContainerCard}>
-                  <div className={styles.previewCard}>
-                    <div className={styles.imageWrapper}>
-                      <PdfGeneratorButton
-                        images={images}
-                        patientData={patientData}
-                      />
+                {images.length > 0 && (
+                  <div className={styles.previewContainerCard}>
+                    <div className={styles.previewCard}>
+                      <div className={styles.imageWrapper}>
+                        <PdfGeneratorButton
+                          images={images}
+                          patientData={patientData}
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
                 {images.length === 0 && (
                   <>
                     <svg
